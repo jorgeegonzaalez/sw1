@@ -107,6 +107,7 @@
       imagen: fotos[0] ? fotos[0].url : `/img/categorias/${cat ? cat.slug : 'otros'}.svg`,
     });
     previa.querySelector('a').removeAttribute('href');
+    previa.querySelector('img').addEventListener('error', (e) => { e.target.src = '/img/categorias/otros.svg'; }, { once: true });
     PC.tickCuentasAtras();
   }
   form.addEventListener('input', actualizarPrevia);

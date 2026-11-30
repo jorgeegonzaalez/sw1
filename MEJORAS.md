@@ -12,6 +12,7 @@ Resumen de los cambios respecto a la versión entregada (1.0). La interfaz y la 
 | Búsqueda con `%` o `_` | Buscar `%` devolvía todo el catálogo: son comodines de `LIKE`. | Se escapan antes de buscar (catálogo y panel de administración). |
 | Anuncio retirado con pujas | Quien había pujado no se enteraba de que la subasta había desaparecido. | Se avisa a todos los pujadores y la página del producto abierta redirige al catálogo. |
 | Fotos antiguas | Al cambiar las fotos de un anuncio, las anteriores se quedaban en el disco para siempre. | Se borran al sustituirlas. |
+| Iconos de categorías nuevas | Con la CSP, el `onerror` en línea del inicio quedaba bloqueado: una categoría creada desde el panel (p. ej. «Deportes») salía con la imagen rota, también en sus anuncios. | El icono por defecto se elige en el servidor si no existe el SVG, y en el cliente con `addEventListener('error')`. |
 | Privacidad | Algunos avisos mostraban el nombre y apellido completos, aunque el resto de la web solo muestra la inicial del apellido. | Se usa siempre `nombreCorto()` (que además estaba duplicado en 4 archivos y ahora está en uno solo). |
 
 ## Seguridad
@@ -41,5 +42,4 @@ Resumen de los cambios respecto a la versión entregada (1.0). La interfaz y la 
 
 ## Pendiente de actualizar en la documentación (PDF)
 
-- Documento de diseño: la BD pasa de 12 a 13 tablas (`sesiones`) y hay tres módulos nuevos en `lib/`.
-- Manual de uso: el botón *Cambiar contraseña* del perfil y la regla de prórroga de las subastas.
+Ya actualizado en los PDF de `docs/` (versión 2.1): 13 tablas, módulos nuevos de `lib/`, RNF6–RNF7, cambio de contraseña y prórroga anti-sniping.

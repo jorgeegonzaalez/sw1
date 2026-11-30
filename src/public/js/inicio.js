@@ -16,8 +16,11 @@
 
     cats.innerHTML = categorias.map((c) => `
       <a class="chip-categoria" href="/catalogo.html?categoria=${encodeURIComponent(c.slug)}">
-        <img src="/img/categorias/${PC.esc(c.slug)}.svg" alt="" onerror="this.src='/img/categorias/otros.svg'">
+        <img src="/img/categorias/${PC.esc(c.slug)}.svg" alt="">
         ${PC.esc(c.nombre)} <small>${c.total}</small></a>`).join('');
+
+    // Categorías nuevas sin icono propio: usamos el genérico (sin onerror en línea, que la CSP bloquea)
+    cats.querySelectorAll('img').forEach((im) => im.addEventListener('error', () => { im.src = '/img/categorias/otros.svg'; }, { once: true }));
 
     directo.innerHTML = subastas.productos.length
       ? subastas.productos.map(PC.tarjeta).join('')

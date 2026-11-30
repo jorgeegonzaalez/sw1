@@ -16,8 +16,11 @@ function nombreCorto(n) {
   return b ? `${a} ${b[0]}.` : a;
 }
 
+// Imagen de la categoría; las categorías creadas desde el panel no tienen icono propio
+const DIR_ICONOS = require('path').join(__dirname, '..', 'public', 'img', 'categorias');
 function imagenPorDefecto(slug) {
-  return '/img/categorias/' + (slug || 'otros') + '.svg';
+  const nombre = slug && require('fs').existsSync(require('path').join(DIR_ICONOS, slug + '.svg')) ? slug : 'otros';
+  return '/img/categorias/' + nombre + '.svg';
 }
 
 // Convierte una fila de la BD en el objeto que se envía al front
