@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PujaCampus">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f5591"/><stop offset="1" stop-color="#0f2a47"/></linearGradient></defs>
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  <!-- birrete -->
+  <path d="M32 13 9 23l23 10 23-10z" fill="#fff"/>
+  <path d="M18 27v8c0 4 6.3 7 14 7s14-3 14-7v-8l-14 6z" fill="#cfe0f3"/>
+  <path d="M51 24v10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- martillo de subasta -->
+  <g transform="rotate(-35 40 47)">
+    <rect x="30" y="40" width="20" height="9" rx="3" fill="#e8603c"/>
+    <rect x="38.5" y="48" width="3" height="11" rx="1.5" fill="#e8603c"/>
+  </g>
+  <rect x="15" y="52" width="16" height="4" rx="2" fill="#e8603c"/>
+</svg>

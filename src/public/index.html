@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compra y vende material del campus · PujaCampus</title>
+  <meta name="description" content="PujaCampus: subastas y compraventa de material universitario de segunda mano en tiempo real.">
+  <meta name="theme-color" content="#173f6b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/js/comun.js" defer></script>
+  <script src="/js/inicio.js" defer></script>
+</head>
+<body data-rol="invitado" data-pagina="index">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="logo" href="/" aria-label="PujaCampus, ir al inicio"><img src="/img/logo.svg" alt="" width="36" height="36"><span>Puja<b>Campus</b></span></a>
+    <button class="boton-menu" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <form class="buscador" action="/catalogo.html" method="get" role="search">
+      <label class="sr-only" for="q-cabecera">Buscar productos</label>
+      <input id="q-cabecera" type="search" name="q" placeholder="Buscar libros, calculadoras, apuntes..." autocomplete="off">
+    </form>
+    <nav class="menu" id="menu-principal" aria-label="Menú principal">
+      <a class="enlace-menu" href="/catalogo.html">Explorar</a>
+      <a class="enlace-menu" href="/index.html#categorias" data-solo="invitado">Categorías</a>
+      <a class="enlace-menu" href="/sobre-nosotros.html#como-funciona" data-solo="invitado">Cómo funciona</a>
+      <a class="enlace-menu" href="/mensajes.html" data-solo="usuario">Mensajes<span class="contador" data-contador="mensajes"></span></a>
+      <a class="enlace-menu" href="/perfil.html#favoritos" data-solo="usuario">Favoritos</a>
+      <a class="enlace-menu" href="/admin.html" data-solo="admin">Panel admin</a>
+      <a class="boton borde" href="/login.html" data-solo="invitado">Iniciar sesión</a>
+      <a class="boton oscuro" href="/login.html#registro" data-solo="invitado">Registrarse</a>
+      <a class="boton primario" href="/publicar.html" data-solo="usuario">+ Publicar</a>
+      <div class="usuario-menu" data-solo="usuario">
+        <button class="avatar-boton" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-usuario" aria-label="Menú de usuario">
+          <span class="avatar" data-iniciales></span><span class="punto" hidden></span>
+        </button>
+        <div class="desplegable" id="menu-usuario">
+          <div class="quien"><strong data-nombre-usuario></strong><span class="peque texto-suave" data-email-usuario></span></div>
+          <a href="/perfil.html">Mi perfil</a>
+          <a href="/perfil.html#avisos">Avisos <span class="contador" data-contador="avisos"></span></a>
+          <a href="/perfil.html#pujas">Mis pujas</a>
+          <button type="button" data-accion="logout">Cerrar sesión</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="heroe" aria-labelledby="titulo-heroe">
+  <div class="contenedor">
+    <div>
+      <h1 id="titulo-heroe">Compra y vende material del campus <em>en directo</em></h1>
+      <p>Libros, calculadoras, apuntes y material de laboratorio entre estudiantes de la universidad. Puja en tiempo real o compra a precio fijo y quedad en el campus.</p>
+      <div class="fila">
+        <a class="boton primario" href="/catalogo.html">Explorar productos</a>
+        <a class="boton borde" href="/publicar.html" data-requiere-sesion>Publicar un producto</a>
+      </div>
+      <div class="heroe-cifras" id="cifras" aria-live="polite">
+        <div><strong data-cifra="anuncios">—</strong><span>anuncios activos</span></div>
+        <div><strong data-cifra="subastas">—</strong><span>subastas en directo</span></div>
+        <div><strong>100 %</strong><span>estudiantes verificados</span></div>
+      </div>
+    </div>
+    <img class="heroe-ilustracion" src="/img/heroe.svg" alt="" width="520" height="400">
+  </div>
+</section>
+
+<section class="seccion" id="categorias" aria-labelledby="titulo-categorias">
+  <div class="contenedor">
+    <div class="titulo-seccion"><h2 id="titulo-categorias">Categorías</h2><a href="/catalogo.html">Ver todo el catálogo →</a></div>
+    <div class="chips-categorias" id="lista-categorias"><p class="cargando">Cargando categorías…</p></div>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="titulo-directo">
+  <div class="contenedor">
+    <div class="titulo-seccion"><h2 id="titulo-directo">Subastas en directo</h2><span class="en-directo">en tiempo real</span>
+      <a href="/catalogo.html?tipo=subasta&amp;orden=terminan">Ver todas →</a></div>
+    <p class="aviso-directo">El precio y la cuenta atrás de cada tarjeta se actualizan solos cuando alguien puja, sin recargar la página.</p>
+    <div class="rejilla" id="subastas-directo" aria-live="polite"><p class="cargando">Cargando subastas…</p></div>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="titulo-ultimos">
+  <div class="contenedor">
+    <div class="titulo-seccion"><h2 id="titulo-ultimos">Últimos anuncios</h2><a href="/catalogo.html?orden=recientes">Ver más →</a></div>
+    <div class="rejilla" id="ultimos"><p class="cargando">Cargando anuncios…</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-rejilla">
+      <div>
+        <a class="logo" href="/"><img src="/img/logo.svg" alt="" width="36" height="36"><span>PujaCampus</span></a>
+        <p>La plataforma universitaria de subastas y compraventa de segunda mano en tiempo real. Ahorra, reutiliza y vende el material que ya no usas.</p>
+      </div>
+      <nav aria-label="Explorar">
+        <h2>Explora</h2>
+        <ul>
+          <li><a href="/catalogo.html">Catálogo</a></li>
+          <li><a href="/catalogo.html?tipo=subasta&amp;orden=terminan">Subastas en directo</a></li>
+          <li><a href="/publicar.html">Publicar un producto</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Información">
+        <h2>PujaCampus</h2>
+        <ul>
+          <li><a href="/sobre-nosotros.html">Sobre nosotros</a></li>
+          <li><a href="/sobre-nosotros.html#contacto">Contacto</a></li>
+          <li><a href="/sobre-nosotros.html#faq">Preguntas frecuentes</a></li>
+          <li><a href="/terminos.html">Términos y privacidad</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pie-legal"><span>© 2026 PujaCampus</span><span>Proyecto de Sistemas Web I · Universidad CEU San Pablo</span></div>
+  </div>
+</footer>
+</body>
+</html>

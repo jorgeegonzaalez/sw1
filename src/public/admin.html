@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de administración · PujaCampus</title>
+  <meta name="description" content="Moderación de anuncios, denuncias, usuarios y categorías.">
+  <meta name="theme-color" content="#173f6b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/js/comun.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</head>
+<body data-rol="invitado" data-pagina="admin">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="logo" href="/" aria-label="PujaCampus, ir al inicio"><img src="/img/logo.svg" alt="" width="36" height="36"><span>Puja<b>Campus</b></span></a>
+    <button class="boton-menu" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <form class="buscador" action="/catalogo.html" method="get" role="search">
+      <label class="sr-only" for="q-cabecera">Buscar productos</label>
+      <input id="q-cabecera" type="search" name="q" placeholder="Buscar libros, calculadoras, apuntes..." autocomplete="off">
+    </form>
+    <nav class="menu" id="menu-principal" aria-label="Menú principal">
+      <a class="enlace-menu" href="/catalogo.html">Explorar</a>
+      <a class="enlace-menu" href="/index.html#categorias" data-solo="invitado">Categorías</a>
+      <a class="enlace-menu" href="/sobre-nosotros.html#como-funciona" data-solo="invitado">Cómo funciona</a>
+      <a class="enlace-menu" href="/mensajes.html" data-solo="usuario">Mensajes<span class="contador" data-contador="mensajes"></span></a>
+      <a class="enlace-menu" href="/perfil.html#favoritos" data-solo="usuario">Favoritos</a>
+      <a class="enlace-menu" href="/admin.html" data-solo="admin">Panel admin</a>
+      <a class="boton borde" href="/login.html" data-solo="invitado">Iniciar sesión</a>
+      <a class="boton oscuro" href="/login.html#registro" data-solo="invitado">Registrarse</a>
+      <a class="boton primario" href="/publicar.html" data-solo="usuario">+ Publicar</a>
+      <div class="usuario-menu" data-solo="usuario">
+        <button class="avatar-boton" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-usuario" aria-label="Menú de usuario">
+          <span class="avatar" data-iniciales></span><span class="punto" hidden></span>
+        </button>
+        <div class="desplegable" id="menu-usuario">
+          <div class="quien"><strong data-nombre-usuario></strong><span class="peque texto-suave" data-email-usuario></span></div>
+          <a href="/perfil.html">Mi perfil</a>
+          <a href="/perfil.html#avisos">Avisos <span class="contador" data-contador="avisos"></span></a>
+          <a href="/perfil.html#pujas">Mis pujas</a>
+          <button type="button" data-accion="logout">Cerrar sesión</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+<div class="contenedor">
+  <div class="admin">
+    <nav class="admin-menu" aria-label="Secciones del panel">
+      <button type="button" data-seccion="resumen" aria-current="true">Resumen</button>
+      <button type="button" data-seccion="denuncias">Denuncias <span class="contador" data-contador="denuncias"></span></button>
+      <button type="button" data-seccion="anuncios">Moderar anuncios</button>
+      <button type="button" data-seccion="usuarios">Usuarios</button>
+      <button type="button" data-seccion="categorias">Categorías</button>
+      <button type="button" data-seccion="contactos">Mensajes de contacto</button>
+    </nav>
+    <section aria-labelledby="titulo-admin">
+      <h1 id="titulo-admin" class="sr-only">Panel de administración</h1>
+      <div class="cifras" id="cifras"></div>
+      <div id="contenido-admin"><p class="cargando">Cargando…</p></div>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-rejilla">
+      <div>
+        <a class="logo" href="/"><img src="/img/logo.svg" alt="" width="36" height="36"><span>PujaCampus</span></a>
+        <p>La plataforma universitaria de subastas y compraventa de segunda mano en tiempo real. Ahorra, reutiliza y vende el material que ya no usas.</p>
+      </div>
+      <nav aria-label="Explorar">
+        <h2>Explora</h2>
+        <ul>
+          <li><a href="/catalogo.html">Catálogo</a></li>
+          <li><a href="/catalogo.html?tipo=subasta&amp;orden=terminan">Subastas en directo</a></li>
+          <li><a href="/publicar.html">Publicar un producto</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Información">
+        <h2>PujaCampus</h2>
+        <ul>
+          <li><a href="/sobre-nosotros.html">Sobre nosotros</a></li>
+          <li><a href="/sobre-nosotros.html#contacto">Contacto</a></li>
+          <li><a href="/sobre-nosotros.html#faq">Preguntas frecuentes</a></li>
+          <li><a href="/terminos.html">Términos y privacidad</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pie-legal"><span>© 2026 PujaCampus</span><span>Proyecto de Sistemas Web I · Universidad CEU San Pablo</span></div>
+  </div>
+</footer>
+</body>
+</html>

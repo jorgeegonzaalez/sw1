@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo y búsqueda · PujaCampus</title>
+  <meta name="description" content="Busca y filtra el material universitario en venta y en subasta.">
+  <meta name="theme-color" content="#173f6b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/js/comun.js" defer></script>
+  <script src="/js/catalogo.js" defer></script>
+</head>
+<body data-rol="invitado" data-pagina="catalogo">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="logo" href="/" aria-label="PujaCampus, ir al inicio"><img src="/img/logo.svg" alt="" width="36" height="36"><span>Puja<b>Campus</b></span></a>
+    <button class="boton-menu" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <form class="buscador" action="/catalogo.html" method="get" role="search">
+      <label class="sr-only" for="q-cabecera">Buscar productos</label>
+      <input id="q-cabecera" type="search" name="q" placeholder="Buscar libros, calculadoras, apuntes..." autocomplete="off">
+    </form>
+    <nav class="menu" id="menu-principal" aria-label="Menú principal">
+      <a class="enlace-menu" href="/catalogo.html">Explorar</a>
+      <a class="enlace-menu" href="/index.html#categorias" data-solo="invitado">Categorías</a>
+      <a class="enlace-menu" href="/sobre-nosotros.html#como-funciona" data-solo="invitado">Cómo funciona</a>
+      <a class="enlace-menu" href="/mensajes.html" data-solo="usuario">Mensajes<span class="contador" data-contador="mensajes"></span></a>
+      <a class="enlace-menu" href="/perfil.html#favoritos" data-solo="usuario">Favoritos</a>
+      <a class="enlace-menu" href="/admin.html" data-solo="admin">Panel admin</a>
+      <a class="boton borde" href="/login.html" data-solo="invitado">Iniciar sesión</a>
+      <a class="boton oscuro" href="/login.html#registro" data-solo="invitado">Registrarse</a>
+      <a class="boton primario" href="/publicar.html" data-solo="usuario">+ Publicar</a>
+      <div class="usuario-menu" data-solo="usuario">
+        <button class="avatar-boton" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-usuario" aria-label="Menú de usuario">
+          <span class="avatar" data-iniciales></span><span class="punto" hidden></span>
+        </button>
+        <div class="desplegable" id="menu-usuario">
+          <div class="quien"><strong data-nombre-usuario></strong><span class="peque texto-suave" data-email-usuario></span></div>
+          <a href="/perfil.html">Mi perfil</a>
+          <a href="/perfil.html#avisos">Avisos <span class="contador" data-contador="avisos"></span></a>
+          <a href="/perfil.html#pujas">Mis pujas</a>
+          <button type="button" data-accion="logout">Cerrar sesión</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+<div class="contenedor seccion">
+  <div class="catalogo">
+    <aside class="filtros caja" aria-labelledby="titulo-filtros">
+      <details id="desplegable-filtros" open>
+        <summary>Filtros</summary>
+        <h2 id="titulo-filtros">Filtros</h2>
+        <form id="form-filtros" class="contenido-filtros">
+          <input type="hidden" name="q">
+          <fieldset class="grupo">
+            <legend>Categoría</legend>
+            <div id="filtro-categorias"></div>
+          </fieldset>
+          <fieldset class="grupo">
+            <legend>Tipo de venta</legend>
+            <label class="radio"><input type="radio" name="tipo" value="" checked> Todas</label>
+            <label class="radio"><input type="radio" name="tipo" value="subasta"> Subasta</label>
+            <label class="radio"><input type="radio" name="tipo" value="fijo"> Precio fijo</label>
+          </fieldset>
+          <fieldset class="grupo">
+            <legend>Precio (€)</legend>
+            <div class="dos-columnas">
+              <div class="campo"><label class="sr-only" for="f-min">Precio mínimo</label><input id="f-min" type="number" name="min" min="0" step="1" placeholder="Mín"></div>
+              <div class="campo"><label class="sr-only" for="f-max">Precio máximo</label><input id="f-max" type="number" name="max" min="0" step="1" placeholder="Máx"></div>
+            </div>
+          </fieldset>
+          <div class="campo grupo">
+            <label for="f-estado">Estado</label>
+            <select id="f-estado" name="estado">
+              <option value="">Cualquiera</option>
+              <option value="nuevo">Nuevo</option>
+              <option value="como-nuevo">Como nuevo</option>
+              <option value="buen-estado">Buen estado</option>
+              <option value="usado">Usado</option>
+            </select>
+          </div>
+          <button class="boton oscuro bloque" type="submit">Aplicar filtros</button>
+          <button class="boton borde bloque" type="reset" style="margin-top:.5rem">Limpiar</button>
+        </form>
+      </details>
+    </aside>
+
+    <section aria-labelledby="titulo-resultados">
+      <div class="fila-entre" style="margin-bottom:1rem">
+        <h1 id="titulo-resultados" style="font-size:1.5rem;margin:0" aria-live="polite">Catálogo</h1>
+        <div class="campo" style="margin:0">
+          <label class="sr-only" for="orden">Ordenar</label>
+          <select id="orden" name="orden" form="form-filtros">
+            <option value="recientes">Ordenar: más recientes</option>
+            <option value="terminan">Ordenar: terminan antes</option>
+            <option value="precio-asc">Ordenar: precio más bajo</option>
+            <option value="precio-desc">Ordenar: precio más alto</option>
+          </select>
+        </div>
+      </div>
+      <div class="rejilla tres" id="resultados"><p class="cargando">Cargando productos…</p></div>
+      <nav class="paginacion" id="paginacion" aria-label="Páginas de resultados"></nav>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-rejilla">
+      <div>
+        <a class="logo" href="/"><img src="/img/logo.svg" alt="" width="36" height="36"><span>PujaCampus</span></a>
+        <p>La plataforma universitaria de subastas y compraventa de segunda mano en tiempo real. Ahorra, reutiliza y vende el material que ya no usas.</p>
+      </div>
+      <nav aria-label="Explorar">
+        <h2>Explora</h2>
+        <ul>
+          <li><a href="/catalogo.html">Catálogo</a></li>
+          <li><a href="/catalogo.html?tipo=subasta&amp;orden=terminan">Subastas en directo</a></li>
+          <li><a href="/publicar.html">Publicar un producto</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Información">
+        <h2>PujaCampus</h2>
+        <ul>
+          <li><a href="/sobre-nosotros.html">Sobre nosotros</a></li>
+          <li><a href="/sobre-nosotros.html#contacto">Contacto</a></li>
+          <li><a href="/sobre-nosotros.html#faq">Preguntas frecuentes</a></li>
+          <li><a href="/terminos.html">Términos y privacidad</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pie-legal"><span>© 2026 PujaCampus</span><span>Proyecto de Sistemas Web I · Universidad CEU San Pablo</span></div>
+  </div>
+</footer>
+</body>
+</html>

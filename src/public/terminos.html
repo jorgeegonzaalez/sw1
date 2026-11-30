@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Términos y privacidad · PujaCampus</title>
+  <meta name="description" content="Términos de uso y política de privacidad de PujaCampus.">
+  <meta name="theme-color" content="#173f6b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/js/comun.js" defer></script>
+</head>
+<body data-rol="invitado" data-pagina="terminos">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="logo" href="/" aria-label="PujaCampus, ir al inicio"><img src="/img/logo.svg" alt="" width="36" height="36"><span>Puja<b>Campus</b></span></a>
+    <button class="boton-menu" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <form class="buscador" action="/catalogo.html" method="get" role="search">
+      <label class="sr-only" for="q-cabecera">Buscar productos</label>
+      <input id="q-cabecera" type="search" name="q" placeholder="Buscar libros, calculadoras, apuntes..." autocomplete="off">
+    </form>
+    <nav class="menu" id="menu-principal" aria-label="Menú principal">
+      <a class="enlace-menu" href="/catalogo.html">Explorar</a>
+      <a class="enlace-menu" href="/index.html#categorias" data-solo="invitado">Categorías</a>
+      <a class="enlace-menu" href="/sobre-nosotros.html#como-funciona" data-solo="invitado">Cómo funciona</a>
+      <a class="enlace-menu" href="/mensajes.html" data-solo="usuario">Mensajes<span class="contador" data-contador="mensajes"></span></a>
+      <a class="enlace-menu" href="/perfil.html#favoritos" data-solo="usuario">Favoritos</a>
+      <a class="enlace-menu" href="/admin.html" data-solo="admin">Panel admin</a>
+      <a class="boton borde" href="/login.html" data-solo="invitado">Iniciar sesión</a>
+      <a class="boton oscuro" href="/login.html#registro" data-solo="invitado">Registrarse</a>
+      <a class="boton primario" href="/publicar.html" data-solo="usuario">+ Publicar</a>
+      <div class="usuario-menu" data-solo="usuario">
+        <button class="avatar-boton" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-usuario" aria-label="Menú de usuario">
+          <span class="avatar" data-iniciales></span><span class="punto" hidden></span>
+        </button>
+        <div class="desplegable" id="menu-usuario">
+          <div class="quien"><strong data-nombre-usuario></strong><span class="peque texto-suave" data-email-usuario></span></div>
+          <a href="/perfil.html">Mi perfil</a>
+          <a href="/perfil.html#avisos">Avisos <span class="contador" data-contador="avisos"></span></a>
+          <a href="/perfil.html#pujas">Mis pujas</a>
+          <button type="button" data-accion="logout">Cerrar sesión</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+<div class="contenedor seccion" style="max-width:820px">
+  <article class="caja">
+    <h1>Términos de uso y privacidad</h1>
+    <p class="texto-suave">Última actualización: noviembre de 2026. PujaCampus es un proyecto académico de la asignatura Sistemas Web I.</p>
+    <h2>1. Quién puede usar PujaCampus</h2>
+    <p>Solo miembros de la comunidad universitaria con un correo institucional (@usp.ceu.es o @ceu.es). Cada persona es responsable de la veracidad de sus anuncios.</p>
+    <h2>2. Qué se puede vender</h2>
+    <p>Material académico y relacionado con la vida universitaria: libros, apuntes propios, calculadoras, material de laboratorio, electrónica, etc. Está prohibido publicar exámenes o materiales obtenidos sin permiso, productos ilegales o anuncios engañosos.</p>
+    <h2>3. Subastas y compras</h2>
+    <p>Una puja es un compromiso de compra. Una puja en los 2 últimos minutos alarga la subasta 2 minutos. Cuando una subasta termina se adjudica al mayor postor. Comprador y vendedor acuerdan la entrega en mano en el campus; PujaCampus no intermedia en pagos.</p>
+    <h2>4. Moderación</h2>
+    <p>La administración puede retirar anuncios y bloquear cuentas que incumplan estas normas, normalmente tras revisar las denuncias de los usuarios.</p>
+    <h2>5. Privacidad</h2>
+    <p>Guardamos tu nombre, correo, grado y la actividad en la plataforma (anuncios, pujas, mensajes y valoraciones) solo para prestar el servicio. Al resto de usuarios solo se le muestra tu nombre y la inicial de tu apellido. Las contraseñas se guardan cifradas (bcrypt). La sesión usa una cookie técnica imprescindible.</p>
+  </article>
+</div>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-rejilla">
+      <div>
+        <a class="logo" href="/"><img src="/img/logo.svg" alt="" width="36" height="36"><span>PujaCampus</span></a>
+        <p>La plataforma universitaria de subastas y compraventa de segunda mano en tiempo real. Ahorra, reutiliza y vende el material que ya no usas.</p>
+      </div>
+      <nav aria-label="Explorar">
+        <h2>Explora</h2>
+        <ul>
+          <li><a href="/catalogo.html">Catálogo</a></li>
+          <li><a href="/catalogo.html?tipo=subasta&amp;orden=terminan">Subastas en directo</a></li>
+          <li><a href="/publicar.html">Publicar un producto</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Información">
+        <h2>PujaCampus</h2>
+        <ul>
+          <li><a href="/sobre-nosotros.html">Sobre nosotros</a></li>
+          <li><a href="/sobre-nosotros.html#contacto">Contacto</a></li>
+          <li><a href="/sobre-nosotros.html#faq">Preguntas frecuentes</a></li>
+          <li><a href="/terminos.html">Términos y privacidad</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pie-legal"><span>© 2026 PujaCampus</span><span>Proyecto de Sistemas Web I · Universidad CEU San Pablo</span></div>
+  </div>
+</footer>
+</body>
+</html>

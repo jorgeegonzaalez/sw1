@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi perfil · PujaCampus</title>
+  <meta name="description" content="Tus anuncios, pujas, favoritos, valoraciones y avisos.">
+  <meta name="theme-color" content="#173f6b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/js/comun.js" defer></script>
+  <script src="/js/perfil.js" defer></script>
+</head>
+<body data-rol="invitado" data-pagina="perfil">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="logo" href="/" aria-label="PujaCampus, ir al inicio"><img src="/img/logo.svg" alt="" width="36" height="36"><span>Puja<b>Campus</b></span></a>
+    <button class="boton-menu" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <form class="buscador" action="/catalogo.html" method="get" role="search">
+      <label class="sr-only" for="q-cabecera">Buscar productos</label>
+      <input id="q-cabecera" type="search" name="q" placeholder="Buscar libros, calculadoras, apuntes..." autocomplete="off">
+    </form>
+    <nav class="menu" id="menu-principal" aria-label="Menú principal">
+      <a class="enlace-menu" href="/catalogo.html">Explorar</a>
+      <a class="enlace-menu" href="/index.html#categorias" data-solo="invitado">Categorías</a>
+      <a class="enlace-menu" href="/sobre-nosotros.html#como-funciona" data-solo="invitado">Cómo funciona</a>
+      <a class="enlace-menu" href="/mensajes.html" data-solo="usuario">Mensajes<span class="contador" data-contador="mensajes"></span></a>
+      <a class="enlace-menu" href="/perfil.html#favoritos" data-solo="usuario">Favoritos</a>
+      <a class="enlace-menu" href="/admin.html" data-solo="admin">Panel admin</a>
+      <a class="boton borde" href="/login.html" data-solo="invitado">Iniciar sesión</a>
+      <a class="boton oscuro" href="/login.html#registro" data-solo="invitado">Registrarse</a>
+      <a class="boton primario" href="/publicar.html" data-solo="usuario">+ Publicar</a>
+      <div class="usuario-menu" data-solo="usuario">
+        <button class="avatar-boton" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-usuario" aria-label="Menú de usuario">
+          <span class="avatar" data-iniciales></span><span class="punto" hidden></span>
+        </button>
+        <div class="desplegable" id="menu-usuario">
+          <div class="quien"><strong data-nombre-usuario></strong><span class="peque texto-suave" data-email-usuario></span></div>
+          <a href="/perfil.html">Mi perfil</a>
+          <a href="/perfil.html#avisos">Avisos <span class="contador" data-contador="avisos"></span></a>
+          <a href="/perfil.html#pujas">Mis pujas</a>
+          <button type="button" data-accion="logout">Cerrar sesión</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+<div class="contenedor seccion" id="perfil"><p class="cargando">Cargando perfil…</p></div>
+
+<dialog id="dialogo-perfil" aria-labelledby="titulo-editar-perfil">
+  <form id="form-perfil" novalidate>
+    <h2 id="titulo-editar-perfil">Editar perfil</h2>
+    <div class="campo"><label for="p-nombre">Nombre y apellidos</label><input id="p-nombre" name="nombre" type="text" maxlength="60" required></div>
+    <div class="campo"><label for="p-grado">Grado</label>
+      <select id="p-grado" name="grado" required>
+            <option>Ingeniería Informática + ADE</option>
+            <option>Ingeniería de Sistemas de Información</option>
+            <option>Ingeniería Biomédica</option>
+            <option>ADE</option>
+            <option>Economía</option>
+            <option>Derecho</option>
+            <option>Farmacia</option>
+            <option>Medicina</option>
+            <option>Enfermería</option>
+            <option>Periodismo</option>
+            <option>Publicidad y RR. PP.</option>
+            <option>Arquitectura</option>
+            <option>Psicología</option>
+            <option>Otro</option>
+      </select></div>
+    <div class="fila" style="justify-content:flex-end">
+      <button class="boton borde" type="button" data-cerrar>Cancelar</button>
+      <button class="boton oscuro" type="submit">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dialogo-password" aria-labelledby="titulo-password">
+  <form id="form-password" novalidate>
+    <h2 id="titulo-password">Cambiar contraseña</h2>
+    <div class="campo"><label for="pw-actual">Contraseña actual</label><input id="pw-actual" name="actual" type="password" autocomplete="current-password" required></div>
+    <div class="campo"><label for="pw-nueva">Nueva contraseña</label><input id="pw-nueva" name="nueva" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+      <p class="ayuda peque texto-suave">Mínimo 8 caracteres, con letras y números.</p></div>
+    <div class="campo"><label for="pw-nueva2">Repite la nueva contraseña</label><input id="pw-nueva2" name="nueva2" type="password" autocomplete="new-password" required></div>
+    <p class="peque texto-suave">Se cerrará la sesión en tus otros dispositivos.</p>
+    <div class="fila" style="justify-content:flex-end">
+      <button class="boton borde" type="button" data-cerrar>Cancelar</button>
+      <button class="boton oscuro" type="submit">Cambiar contraseña</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dialogo-valorar" aria-labelledby="titulo-valorar">
+  <form id="form-valorar" novalidate>
+    <h2 id="titulo-valorar">Valorar</h2>
+    <p class="texto-suave" id="valorar-texto"></p>
+    <fieldset class="campo">
+      <legend>Puntuación</legend>
+      <div class="selector-estrellas">
+        <input type="radio" id="e5" name="estrellas" value="5"><label for="e5" title="5 estrellas">★<span class="sr-only">5 estrellas</span></label>
+        <input type="radio" id="e4" name="estrellas" value="4"><label for="e4" title="4 estrellas">★<span class="sr-only">4 estrellas</span></label>
+        <input type="radio" id="e3" name="estrellas" value="3"><label for="e3" title="3 estrellas">★<span class="sr-only">3 estrellas</span></label>
+        <input type="radio" id="e2" name="estrellas" value="2"><label for="e2" title="2 estrellas">★<span class="sr-only">2 estrellas</span></label>
+        <input type="radio" id="e1" name="estrellas" value="1"><label for="e1" title="1 estrella">★<span class="sr-only">1 estrella</span></label>
+      </div>
+    </fieldset>
+    <div class="campo"><label for="v-comentario">Comentario (opcional)</label><textarea id="v-comentario" name="comentario" maxlength="300" rows="3"></textarea></div>
+    <div class="fila" style="justify-content:flex-end">
+      <button class="boton borde" type="button" data-cerrar>Cancelar</button>
+      <button class="boton primario" type="submit">Enviar valoración</button>
+    </div>
+  </form>
+</dialog>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-rejilla">
+      <div>
+        <a class="logo" href="/"><img src="/img/logo.svg" alt="" width="36" height="36"><span>PujaCampus</span></a>
+        <p>La plataforma universitaria de subastas y compraventa de segunda mano en tiempo real. Ahorra, reutiliza y vende el material que ya no usas.</p>
+      </div>
+      <nav aria-label="Explorar">
+        <h2>Explora</h2>
+        <ul>
+          <li><a href="/catalogo.html">Catálogo</a></li>
+          <li><a href="/catalogo.html?tipo=subasta&amp;orden=terminan">Subastas en directo</a></li>
+          <li><a href="/publicar.html">Publicar un producto</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Información">
+        <h2>PujaCampus</h2>
+        <ul>
+          <li><a href="/sobre-nosotros.html">Sobre nosotros</a></li>
+          <li><a href="/sobre-nosotros.html#contacto">Contacto</a></li>
+          <li><a href="/sobre-nosotros.html#faq">Preguntas frecuentes</a></li>
+          <li><a href="/terminos.html">Términos y privacidad</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pie-legal"><span>© 2026 PujaCampus</span><span>Proyecto de Sistemas Web I · Universidad CEU San Pablo</span></div>
+  </div>
+</footer>
+</body>
+</html>

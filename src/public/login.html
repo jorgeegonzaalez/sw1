@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso · PujaCampus</title>
+  <meta name="description" content="Inicia sesión o crea tu cuenta con tu correo universitario.">
+  <meta name="theme-color" content="#173f6b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/js/comun.js" defer></script>
+  <script src="/js/login.js" defer></script>
+</head>
+<body data-rol="invitado" data-pagina="login">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="logo" href="/" aria-label="PujaCampus, ir al inicio"><img src="/img/logo.svg" alt="" width="36" height="36"><span>Puja<b>Campus</b></span></a>
+    <button class="boton-menu" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <form class="buscador" action="/catalogo.html" method="get" role="search">
+      <label class="sr-only" for="q-cabecera">Buscar productos</label>
+      <input id="q-cabecera" type="search" name="q" placeholder="Buscar libros, calculadoras, apuntes..." autocomplete="off">
+    </form>
+    <nav class="menu" id="menu-principal" aria-label="Menú principal">
+      <a class="enlace-menu" href="/catalogo.html">Explorar</a>
+      <a class="enlace-menu" href="/index.html#categorias" data-solo="invitado">Categorías</a>
+      <a class="enlace-menu" href="/sobre-nosotros.html#como-funciona" data-solo="invitado">Cómo funciona</a>
+      <a class="enlace-menu" href="/mensajes.html" data-solo="usuario">Mensajes<span class="contador" data-contador="mensajes"></span></a>
+      <a class="enlace-menu" href="/perfil.html#favoritos" data-solo="usuario">Favoritos</a>
+      <a class="enlace-menu" href="/admin.html" data-solo="admin">Panel admin</a>
+      <a class="boton borde" href="/login.html" data-solo="invitado">Iniciar sesión</a>
+      <a class="boton oscuro" href="/login.html#registro" data-solo="invitado">Registrarse</a>
+      <a class="boton primario" href="/publicar.html" data-solo="usuario">+ Publicar</a>
+      <div class="usuario-menu" data-solo="usuario">
+        <button class="avatar-boton" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-usuario" aria-label="Menú de usuario">
+          <span class="avatar" data-iniciales></span><span class="punto" hidden></span>
+        </button>
+        <div class="desplegable" id="menu-usuario">
+          <div class="quien"><strong data-nombre-usuario></strong><span class="peque texto-suave" data-email-usuario></span></div>
+          <a href="/perfil.html">Mi perfil</a>
+          <a href="/perfil.html#avisos">Avisos <span class="contador" data-contador="avisos"></span></a>
+          <a href="/perfil.html#pujas">Mis pujas</a>
+          <button type="button" data-accion="logout">Cerrar sesión</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+<div class="contenedor seccion">
+  <div class="acceso">
+    <section class="caja" aria-labelledby="titulo-login">
+      <h1 id="titulo-login" style="font-size:1.6rem">Iniciar sesión</h1>
+      <div id="alerta-login" class="alerta error" role="alert" hidden></div>
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="login-email">Correo</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" placeholder="nombre@usp.ceu.es" required>
+        </div>
+        <div class="campo">
+          <label for="login-password">Contraseña</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="boton oscuro bloque" type="submit">Entrar</button>
+      </form>
+      <p class="peque" style="margin-top:1rem"><a href="#" id="olvido">¿Has olvidado tu contraseña?</a></p>
+      <div class="alerta info peque" style="margin-top:1.5rem">
+        <strong>Cuentas de prueba</strong> (contraseña <code>Demo1234</code>): alejandra.vazquez@usp.ceu.es, pablo.ruiz@usp.ceu.es, lucia.martin@usp.ceu.es.<br>
+        Administrador: admin@usp.ceu.es / <code>Admin1234</code>
+      </div>
+    </section>
+
+    <section class="caja" id="registro" aria-labelledby="titulo-registro">
+      <h2 id="titulo-registro" style="font-size:1.6rem">Crear cuenta</h2>
+      <div id="alerta-registro" class="alerta error" role="alert" hidden></div>
+      <form id="form-registro" novalidate>
+        <div class="campo">
+          <label for="reg-nombre">Nombre y apellidos</label>
+          <input id="reg-nombre" name="nombre" type="text" autocomplete="name" maxlength="60" required>
+        </div>
+        <div class="campo">
+          <label for="reg-email">Correo universitario</label>
+          <input id="reg-email" name="email" type="email" autocomplete="email" placeholder="nombre@usp.ceu.es" required>
+          <span class="ayuda">Solo se admiten correos @usp.ceu.es o @ceu.es</span>
+        </div>
+        <div class="campo">
+          <label for="reg-grado">Grado</label>
+          <select id="reg-grado" name="grado" required>
+            <option value="">Selecciona tu grado</option>
+            <option>Ingeniería Informática + ADE</option>
+            <option>Ingeniería de Sistemas de Información</option>
+            <option>Ingeniería Biomédica</option>
+            <option>ADE</option>
+            <option>Economía</option>
+            <option>Derecho</option>
+            <option>Farmacia</option>
+            <option>Medicina</option>
+            <option>Enfermería</option>
+            <option>Periodismo</option>
+            <option>Publicidad y RR. PP.</option>
+            <option>Arquitectura</option>
+            <option>Psicología</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="dos-columnas">
+          <div class="campo">
+            <label for="reg-password">Contraseña</label>
+            <input id="reg-password" name="password" type="password" autocomplete="new-password" required>
+            <span class="ayuda">Mínimo 8 caracteres, con letras y números</span>
+          </div>
+          <div class="campo">
+            <label for="reg-password2">Repetir</label>
+            <input id="reg-password2" name="password2" type="password" autocomplete="new-password" required>
+          </div>
+        </div>
+        <div class="campo">
+          <label class="check"><input type="checkbox" name="terminos" id="reg-terminos"> Acepto los <a href="/terminos.html" target="_blank">términos y la política de privacidad</a></label>
+        </div>
+        <button class="boton primario bloque" type="submit">Crear cuenta</button>
+      </form>
+    </section>
+  </div>
+  <p class="aviso-directo centrado" style="max-width:980px;margin:1.2rem auto 0"><strong>Perfiles verificados:</strong> solo se admiten correos de la universidad. Tras entrar, vuelves a la página desde la que venías.</p>
+</div>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-rejilla">
+      <div>
+        <a class="logo" href="/"><img src="/img/logo.svg" alt="" width="36" height="36"><span>PujaCampus</span></a>
+        <p>La plataforma universitaria de subastas y compraventa de segunda mano en tiempo real. Ahorra, reutiliza y vende el material que ya no usas.</p>
+      </div>
+      <nav aria-label="Explorar">
+        <h2>Explora</h2>
+        <ul>
+          <li><a href="/catalogo.html">Catálogo</a></li>
+          <li><a href="/catalogo.html?tipo=subasta&amp;orden=terminan">Subastas en directo</a></li>
+          <li><a href="/publicar.html">Publicar un producto</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Información">
+        <h2>PujaCampus</h2>
+        <ul>
+          <li><a href="/sobre-nosotros.html">Sobre nosotros</a></li>
+          <li><a href="/sobre-nosotros.html#contacto">Contacto</a></li>
+          <li><a href="/sobre-nosotros.html#faq">Preguntas frecuentes</a></li>
+          <li><a href="/terminos.html">Términos y privacidad</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pie-legal"><span>© 2026 PujaCampus</span><span>Proyecto de Sistemas Web I · Universidad CEU San Pablo</span></div>
+  </div>
+</footer>
+</body>
+</html>

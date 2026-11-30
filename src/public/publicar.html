@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publicar un producto · PujaCampus</title>
+  <meta name="description" content="Publica tu material en subasta o a precio fijo.">
+  <meta name="theme-color" content="#173f6b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/js/comun.js" defer></script>
+  <script src="/js/publicar.js" defer></script>
+</head>
+<body data-rol="invitado" data-pagina="publicar">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="logo" href="/" aria-label="PujaCampus, ir al inicio"><img src="/img/logo.svg" alt="" width="36" height="36"><span>Puja<b>Campus</b></span></a>
+    <button class="boton-menu" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <form class="buscador" action="/catalogo.html" method="get" role="search">
+      <label class="sr-only" for="q-cabecera">Buscar productos</label>
+      <input id="q-cabecera" type="search" name="q" placeholder="Buscar libros, calculadoras, apuntes..." autocomplete="off">
+    </form>
+    <nav class="menu" id="menu-principal" aria-label="Menú principal">
+      <a class="enlace-menu" href="/catalogo.html">Explorar</a>
+      <a class="enlace-menu" href="/index.html#categorias" data-solo="invitado">Categorías</a>
+      <a class="enlace-menu" href="/sobre-nosotros.html#como-funciona" data-solo="invitado">Cómo funciona</a>
+      <a class="enlace-menu" href="/mensajes.html" data-solo="usuario">Mensajes<span class="contador" data-contador="mensajes"></span></a>
+      <a class="enlace-menu" href="/perfil.html#favoritos" data-solo="usuario">Favoritos</a>
+      <a class="enlace-menu" href="/admin.html" data-solo="admin">Panel admin</a>
+      <a class="boton borde" href="/login.html" data-solo="invitado">Iniciar sesión</a>
+      <a class="boton oscuro" href="/login.html#registro" data-solo="invitado">Registrarse</a>
+      <a class="boton primario" href="/publicar.html" data-solo="usuario">+ Publicar</a>
+      <div class="usuario-menu" data-solo="usuario">
+        <button class="avatar-boton" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-usuario" aria-label="Menú de usuario">
+          <span class="avatar" data-iniciales></span><span class="punto" hidden></span>
+        </button>
+        <div class="desplegable" id="menu-usuario">
+          <div class="quien"><strong data-nombre-usuario></strong><span class="peque texto-suave" data-email-usuario></span></div>
+          <a href="/perfil.html">Mi perfil</a>
+          <a href="/perfil.html#avisos">Avisos <span class="contador" data-contador="avisos"></span></a>
+          <a href="/perfil.html#pujas">Mis pujas</a>
+          <button type="button" data-accion="logout">Cerrar sesión</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+<div class="contenedor seccion">
+  <h1 id="titulo-publicar">Publicar un producto</h1>
+  <div class="publicar">
+    <form id="form-producto" class="caja" novalidate aria-labelledby="titulo-publicar">
+      <div id="alerta-producto" class="alerta error" role="alert" hidden></div>
+      <fieldset>
+        <legend>Fotos (hasta 5, máx. 2 MB cada una)</legend>
+        <div class="fotos-subida" id="fotos">
+          <label class="foto-hueco" for="input-fotos">+ Añadir</label>
+        </div>
+        <input id="input-fotos" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple class="sr-only">
+        <p class="ayuda peque texto-suave" style="margin:.4rem 0 0">Si no subes fotos se usará la imagen de la categoría.</p>
+      </fieldset>
+      <div class="campo">
+        <label for="titulo">Título</label>
+        <input id="titulo" name="titulo" type="text" maxlength="80" placeholder="Ej.: Calculadora Casio fx-991" required>
+        <div class="contador-caracteres" data-para="titulo">0 / 80</div>
+      </div>
+      <div class="campo">
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" name="descripcion" maxlength="1000" placeholder="Estado, motivo de la venta, punto de entrega en el campus..." required></textarea>
+        <div class="contador-caracteres" data-para="descripcion">0 / 1000</div>
+      </div>
+      <div class="dos-columnas">
+        <div class="campo">
+          <label for="categoria">Categoría</label>
+          <select id="categoria" name="categoria_id" required><option value="">Selecciona</option></select>
+        </div>
+        <div class="campo">
+          <label for="estado">Estado</label>
+          <select id="estado" name="estado" required>
+            <option value="nuevo">Nuevo</option>
+            <option value="como-nuevo" selected>Como nuevo</option>
+            <option value="buen-estado">Buen estado</option>
+            <option value="usado">Usado</option>
+          </select>
+        </div>
+      </div>
+      <fieldset class="campo">
+        <legend>Tipo de venta</legend>
+        <div class="fila">
+          <label class="radio"><input type="radio" name="tipo" value="subasta" checked> Subasta</label>
+          <label class="radio"><input type="radio" name="tipo" value="fijo"> Precio fijo</label>
+        </div>
+      </fieldset>
+      <div class="dos-columnas">
+        <div class="campo">
+          <label for="precio" id="etiqueta-precio">Precio de salida (€)</label>
+          <input id="precio" name="precio_salida" type="number" min="1" max="5000" step="0.5" inputmode="decimal" required>
+        </div>
+        <div class="campo" id="campo-fin">
+          <label for="termina">Fecha y hora de fin (solo subasta)</label>
+          <input id="termina" name="termina_en" type="datetime-local" required>
+        </div>
+      </div>
+      <div class="fila" style="justify-content:flex-end">
+        <a class="boton borde" href="/perfil.html">Cancelar</a>
+        <button class="boton primario" type="submit" id="boton-publicar">Publicar</button>
+      </div>
+    </form>
+
+    <aside class="vista-previa" aria-labelledby="titulo-previa">
+      <h2 id="titulo-previa" style="font-size:1.15rem">Vista previa</h2>
+      <div id="previa"></div>
+      <p class="aviso-directo peque" style="margin-top:1rem">La vista previa se actualiza mientras rellenas el formulario.</p>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-rejilla">
+      <div>
+        <a class="logo" href="/"><img src="/img/logo.svg" alt="" width="36" height="36"><span>PujaCampus</span></a>
+        <p>La plataforma universitaria de subastas y compraventa de segunda mano en tiempo real. Ahorra, reutiliza y vende el material que ya no usas.</p>
+      </div>
+      <nav aria-label="Explorar">
+        <h2>Explora</h2>
+        <ul>
+          <li><a href="/catalogo.html">Catálogo</a></li>
+          <li><a href="/catalogo.html?tipo=subasta&amp;orden=terminan">Subastas en directo</a></li>
+          <li><a href="/publicar.html">Publicar un producto</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Información">
+        <h2>PujaCampus</h2>
+        <ul>
+          <li><a href="/sobre-nosotros.html">Sobre nosotros</a></li>
+          <li><a href="/sobre-nosotros.html#contacto">Contacto</a></li>
+          <li><a href="/sobre-nosotros.html#faq">Preguntas frecuentes</a></li>
+          <li><a href="/terminos.html">Términos y privacidad</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pie-legal"><span>© 2026 PujaCampus</span><span>Proyecto de Sistemas Web I · Universidad CEU San Pablo</span></div>
+  </div>
+</footer>
+</body>
+</html>

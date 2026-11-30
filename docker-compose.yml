@@ -1,0 +1,14 @@
+services:
+  pujacampus:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # Opcional: si no se define, el servidor genera un secreto aleatorio y lo guarda en el volumen
+      SESSION_SECRET: ${SESSION_SECRET:-}
+    volumes:
+      - pujacampus-datos:/app/data
+    restart: unless-stopped
+
+volumes:
+  pujacampus-datos:

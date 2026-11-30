@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre nosotros y contacto · PujaCampus</title>
+  <meta name="description" content="Qué es PujaCampus, cómo funciona, preguntas frecuentes y contacto.">
+  <meta name="theme-color" content="#173f6b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/js/comun.js" defer></script>
+  <script src="/js/sobre-nosotros.js" defer></script>
+</head>
+<body data-rol="invitado" data-pagina="sobre-nosotros">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="logo" href="/" aria-label="PujaCampus, ir al inicio"><img src="/img/logo.svg" alt="" width="36" height="36"><span>Puja<b>Campus</b></span></a>
+    <button class="boton-menu" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <form class="buscador" action="/catalogo.html" method="get" role="search">
+      <label class="sr-only" for="q-cabecera">Buscar productos</label>
+      <input id="q-cabecera" type="search" name="q" placeholder="Buscar libros, calculadoras, apuntes..." autocomplete="off">
+    </form>
+    <nav class="menu" id="menu-principal" aria-label="Menú principal">
+      <a class="enlace-menu" href="/catalogo.html">Explorar</a>
+      <a class="enlace-menu" href="/index.html#categorias" data-solo="invitado">Categorías</a>
+      <a class="enlace-menu" href="/sobre-nosotros.html#como-funciona" data-solo="invitado">Cómo funciona</a>
+      <a class="enlace-menu" href="/mensajes.html" data-solo="usuario">Mensajes<span class="contador" data-contador="mensajes"></span></a>
+      <a class="enlace-menu" href="/perfil.html#favoritos" data-solo="usuario">Favoritos</a>
+      <a class="enlace-menu" href="/admin.html" data-solo="admin">Panel admin</a>
+      <a class="boton borde" href="/login.html" data-solo="invitado">Iniciar sesión</a>
+      <a class="boton oscuro" href="/login.html#registro" data-solo="invitado">Registrarse</a>
+      <a class="boton primario" href="/publicar.html" data-solo="usuario">+ Publicar</a>
+      <div class="usuario-menu" data-solo="usuario">
+        <button class="avatar-boton" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-usuario" aria-label="Menú de usuario">
+          <span class="avatar" data-iniciales></span><span class="punto" hidden></span>
+        </button>
+        <div class="desplegable" id="menu-usuario">
+          <div class="quien"><strong data-nombre-usuario></strong><span class="peque texto-suave" data-email-usuario></span></div>
+          <a href="/perfil.html">Mi perfil</a>
+          <a href="/perfil.html#avisos">Avisos <span class="contador" data-contador="avisos"></span></a>
+          <a href="/perfil.html#pujas">Mis pujas</a>
+          <button type="button" data-accion="logout">Cerrar sesión</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="heroe" aria-labelledby="titulo-que-es">
+  <div class="contenedor">
+    <div>
+      <h1 id="titulo-que-es">Qué es PujaCampus</h1>
+      <p>PujaCampus nace en la Universidad CEU San Pablo para que el material académico pase de mano en mano. Cada curso se gastan cientos de euros en libros, calculadoras o batas que solo se usan un cuatrimestre: aquí puedes venderlos a otros estudiantes, ahorrar y fomentar la economía circular en el campus.</p>
+      <p>Todos los perfiles se verifican con el correo de la universidad y las entregas se hacen en mano en el propio campus.</p>
+    </div>
+    <img class="heroe-ilustracion" src="/img/heroe.svg" alt="" width="520" height="400">
+  </div>
+</section>
+
+<section class="seccion" id="como-funciona" aria-labelledby="titulo-como">
+  <div class="contenedor">
+    <h2 id="titulo-como">Cómo funciona</h2>
+    <div class="pasos">
+      <article class="caja paso"><div class="numero" aria-hidden="true">1</div><h3>Publica tu material</h3><p class="texto-suave">Sube fotos, elige categoría y decide si lo subastas con fecha de fin o lo vendes a precio fijo.</p></article>
+      <article class="caja paso"><div class="numero" aria-hidden="true">2</div><h3>Puja o compra</h3><p class="texto-suave">Las pujas se ven en directo. Activa el aviso y te avisamos al instante si alguien supera tu puja.</p></article>
+      <article class="caja paso"><div class="numero" aria-hidden="true">3</div><h3>Entrega en el campus</h3><p class="texto-suave">Habla con el vendedor por el chat, quedad en la biblioteca o la cafetería y valoraos después.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="titulo-faq">
+  <div class="contenedor">
+    <div class="dos-bloques">
+      <div class="faq" id="faq">
+        <h2 id="titulo-faq">Preguntas frecuentes</h2>
+        <details><summary>¿Quién puede registrarse?</summary><p>Cualquier estudiante o miembro de la universidad con un correo @usp.ceu.es o @ceu.es. Así sabemos que todos los usuarios son de la comunidad universitaria.</p></details>
+        <details><summary>¿Cómo funciona una subasta?</summary><p>El vendedor fija un precio de salida y una fecha de fin. Cada puja tiene que superar la anterior en al menos 0,50 €. Si alguien puja en los 2 últimos minutos, la subasta se alarga 2 minutos más para que los demás puedan responder. Cuando se acaba el tiempo, el producto se adjudica automáticamente al mayor postor y los dos recibís un aviso.</p></details>
+        <details><summary>¿Cómo se hace la entrega?</summary><p>PujaCampus no gestiona pagos ni envíos: comprador y vendedor quedan por el chat para hacer la entrega en mano dentro del campus.</p></details>
+        <details><summary>¿Qué hago si un anuncio es sospechoso?</summary><p>Pulsa «Denunciar anuncio» en su ficha. La administración revisa las denuncias y puede eliminar el anuncio o bloquear al usuario.</p></details>
+        <details><summary>¿Puedo ver los anuncios sin registrarme?</summary><p>Sí. Como invitado puedes ver y buscar todos los productos y seguir las subastas en directo. Para pujar, comprar, publicar o chatear necesitas una cuenta.</p></details>
+      </div>
+      <section class="caja" id="contacto" aria-labelledby="titulo-contacto">
+        <h2 id="titulo-contacto">Contacto</h2>
+        <div id="alerta-contacto" role="status" aria-live="polite"></div>
+        <form id="form-contacto" novalidate>
+          <div class="campo"><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" type="text" autocomplete="name" maxlength="60" required></div>
+          <div class="campo"><label for="c-email">Correo</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="campo"><label for="c-mensaje">Mensaje</label><textarea id="c-mensaje" name="mensaje" maxlength="1000" required></textarea>
+            <div class="contador-caracteres" data-para="c-mensaje">0 / 1000</div></div>
+          <button class="boton oscuro bloque" type="submit">Enviar</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="titulo-equipo">
+  <div class="contenedor">
+    <h2 id="titulo-equipo">El equipo</h2>
+    <p class="texto-suave">PujaCampus es el proyecto de la asignatura Sistemas Web I de:</p>
+    <div class="equipo">
+      <div class="caja miembro"><span class="avatar" aria-hidden="true">EH</span><strong>Enzo Huin Vega</strong></div>
+      <div class="caja miembro"><span class="avatar" aria-hidden="true">AG</span><strong>Alejandro Gómez Ares</strong></div>
+      <div class="caja miembro"><span class="avatar" aria-hidden="true">AV</span><strong>Alejandra Vázquez Corbella</strong></div>
+      <div class="caja miembro"><span class="avatar" aria-hidden="true">JG</span><strong>Jorge González Fernández</strong></div>
+      <div class="caja miembro"><span class="avatar" aria-hidden="true">AN</span><strong>Alexander Neal Yague</strong></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-rejilla">
+      <div>
+        <a class="logo" href="/"><img src="/img/logo.svg" alt="" width="36" height="36"><span>PujaCampus</span></a>
+        <p>La plataforma universitaria de subastas y compraventa de segunda mano en tiempo real. Ahorra, reutiliza y vende el material que ya no usas.</p>
+      </div>
+      <nav aria-label="Explorar">
+        <h2>Explora</h2>
+        <ul>
+          <li><a href="/catalogo.html">Catálogo</a></li>
+          <li><a href="/catalogo.html?tipo=subasta&amp;orden=terminan">Subastas en directo</a></li>
+          <li><a href="/publicar.html">Publicar un producto</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Información">
+        <h2>PujaCampus</h2>
+        <ul>
+          <li><a href="/sobre-nosotros.html">Sobre nosotros</a></li>
+          <li><a href="/sobre-nosotros.html#contacto">Contacto</a></li>
+          <li><a href="/sobre-nosotros.html#faq">Preguntas frecuentes</a></li>
+          <li><a href="/terminos.html">Términos y privacidad</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pie-legal"><span>© 2026 PujaCampus</span><span>Proyecto de Sistemas Web I · Universidad CEU San Pablo</span></div>
+  </div>
+</footer>
+</body>
+</html>
